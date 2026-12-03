@@ -10,7 +10,7 @@ import com.smf.core.enchantments.SMFEnchantments
 import com.smf.core.fluids.SMFFluids
 import com.smf.core.items.SMFItems
 import com.smf.core.machines.SMFMachines
-import com.smf.core.machines.multiblock.SMFHiddenBlockRestore
+import com.smf.core.machines.multiblock.SMFMemberStateRestore
 import com.smf.core.machines.multiblock.SMFMultiblockBlockEntity
 import com.mojang.datafixers.util.Either
 import net.minecraft.client.renderer.ItemBlockRenderTypes
@@ -32,6 +32,8 @@ import net.neoforged.fml.ModContainer
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent
 import net.neoforged.fml.common.Mod
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent
+import java.util.function.Supplier
 import net.neoforged.fml.loading.FMLEnvironment
 import net.neoforged.neoforge.client.event.RenderTooltipEvent
 import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent
@@ -70,8 +72,28 @@ class SMFCore(modEventBus: IEventBus, modContainer: ModContainer) {
 
         SMFMachines.init()
 
+        // Teach MI's casing registry about our own fusion wall. Machine models only store the
+        // casing *path* (`"casing": "fusion_casing"`, see MachineModelProperties) and that path is
+        // resolved against MI's namespace, so the key has to be modern_industrialization:fusion_casing
+        // -- a name MI itself never registers, so nothing of MI's is replaced. The imitation only
+        // carries the block for display and datagen; what the machine body actually looks like is
+        // decided by assets/modern_industrialization/models/machine_casing/fusion_casing.json.
+        modEventBus.addListener { event: FMLCommonSetupEvent ->
+            event.enqueueWork {
+                aztech.modern_industrialization.machines.models.MachineCasings.createBlockImitation(
+                    ResourceLocation.fromNamespaceAndPath("modern_industrialization", "fusion_casing"),
+                    Supplier { SMFBlocks.FUSION_CASING.get() }
+                )
+            }
+        }
+
         // Register client-side rendering setup
         if (FMLEnvironment.dist == Dist.CLIENT) {
+            // GregTech-style 32x32 connected textures ("loader": "smfcore:gt_ctm").
+            com.smf.core.client.model.gtctm.GtCtmModelLoader.register(modEventBus)
+            // Eight-step energy gauge cube ("loader": "smfcore:energy_cube").
+            com.smf.core.client.model.gauge.EnergyCubeModelLoader.register(modEventBus)
+
             modEventBus.addListener { event: RegisterMenuScreensEvent ->
                 com.smf.core.machines.ui.VacuumFreezerUIMenu.registerScreen(event)
             }
@@ -95,6 +117,8 @@ class SMFCore(modEventBus: IEventBus, modContainer: ModContainer) {
                 ItemBlockRenderTypes.setRenderLayer(SMFBlocks.STAINLESS_STEEL_SCAFFOLDING.get(), RenderType.cutout())
                 ItemBlockRenderTypes.setRenderLayer(SMFBlocks.TITANIUM_SCAFFOLDING.get(), RenderType.cutout())
                 ItemBlockRenderTypes.setRenderLayer(SMFBlocks.TEMPERED_GLASS.get(), RenderType.translucent())
+                // GTCEu's heat vent renders in cutoutMipped; keep the same layer for parity.
+                ItemBlockRenderTypes.setRenderLayer(SMFBlocks.HEAT_VENT.get(), RenderType.cutoutMipped())
 
                 // Register the multiblock renderer so that the wrench shape preview and
                 // hatch placement overlays are rendered for the electric fritting furnace.
@@ -155,7 +179,7 @@ class SMFCore(modEventBus: IEventBus, modContainer: ModContainer) {
 
                 // Ore generation shift-tooltips, matching MI's ore tooltips
                 // (Y level, veins per chunk, vein size)
-                val oreAttachment = MITooltips.TooltipAttachment.ofMultilines { _, item ->
+                val oreAttachment = MITooltips.TooltipAttachment.ofMultilines { _, _, item ->
                     val block = (item as? BlockItem)?.block
                     when (block) {
                         SMFBlocks.COBALT_ORE.get(), SMFBlocks.DEEPSLATE_COBALT_ORE.get() -> listOf(
@@ -199,12 +223,12 @@ class SMFCore(modEventBus: IEventBus, modContainer: ModContainer) {
             }
         }
 
-        // Restores the blocks hidden by an assembled multiblock once its controller is gone.
-        // The removal itself cannot do it: setRemoved() also runs during chunk unload, where any
-        // level access would synchronously load a neighbour chunk back and deadlock the chunk
-        // system, so the restore is deferred to the next tick.
+        // Restores the member-block state (hidden members, glowing heat vents) once a multiblock
+        // controller is really gone. The removal itself cannot do it: setRemoved() also runs during
+        // chunk unload, where any level access would synchronously load a neighbour chunk back and
+        // deadlock the chunk system, so the reset is deferred to the next tick.
         NeoForge.EVENT_BUS.addListener(ServerTickEvent.Post::class.java) { event ->
-            SMFHiddenBlockRestore.tick(event.server)
+            SMFMemberStateRestore.tick(event.server)
         }
 
         // Register event listeners - only if you have @SubscribeEvent methods

@@ -233,8 +233,10 @@ public class LargeGasGeneratorBlockEntity extends MultiblockMachineBlockEntity i
         }
     }
 
+    // MI 2.5.14 changed the tooltip hook to carry an Item.TooltipContext (it was argument-less
+    // up to 2.5.13). The context is not used here: the lines are static.
     @Override
-    public List<Component> getTooltips() {
+    public List<Component> getTooltips(net.minecraft.world.item.Item.TooltipContext context) {
         // Same presentation as MI's large diesel generator: default gray text with
         // gold-highlighted numbers (EU_PER_TICK_PARSER renders "8192 EU/t").
         return List.of(

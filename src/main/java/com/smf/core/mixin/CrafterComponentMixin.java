@@ -72,10 +72,6 @@ public class CrafterComponentMixin {
     }
 
     @Shadow
-    protected void clearLocks() {
-    }
-
-    @Shadow
     protected boolean putItemOutputs(MachineRecipe recipe, boolean simulate, boolean toggleLock) {
         return false;
     }
@@ -108,6 +104,22 @@ public class CrafterComponentMixin {
     @Shadow
     protected boolean takeItemInputs(MachineRecipe recipe, boolean simulate) {
         return false;
+    }
+
+    /**
+     * MI 2.5.14 added {@code finishedRecipe}: {@code getProgress()} returns 1 while it is set, and
+     * {@code resetFinishedState()} clears it (together with the output locks) at the start of the
+     * next tick. {@code tickRecipe()} is the only place that drives that flag, and this mixin
+     * cancels {@code tickRecipe} at HEAD, so the persistent path has to drive it itself —
+     * otherwise a finished craft reports 0% instead of 100% for the one tick the GUI is synced and
+     * the output locks are never released. Both members are shadowed unconditionally: the project
+     * requires MI 2.5.14, so they are always present.
+     */
+    @Shadow
+    private boolean finishedRecipe;
+
+    @Shadow
+    private void resetFinishedState() {
     }
 
     private static final org.slf4j.Logger SMF_LOGGER =
@@ -227,6 +239,11 @@ public class CrafterComponentMixin {
         boolean isActive;
         boolean isEnabled = behavior.isEnabled();
 
+        // 2.5.14 contract, mirroring the head of MI's own tickRecipe: a finish recorded on the
+        // previous tick drops its 100% progress reading and releases the output locks here, after
+        // that tick's GUI sync has already been sent.
+        resetFinishedState();
+
         loadDelayedActiveRecipe();
 
         boolean recipeStarted = false;
@@ -245,7 +262,7 @@ public class CrafterComponentMixin {
         }
 
         long eu = 0;
-        boolean finishedRecipe = false;
+        boolean craftFinished = false;
         if (activeRecipe != null && isEnabled) {
             if (usedEnergy > 0 || recipeStarted) {
                 recipeMaxEu = smfcore$maxEuForPersistent();
@@ -258,9 +275,13 @@ public class CrafterComponentMixin {
                 if (usedEnergy == recipeEnergy) {
                     putItemOutputs(activeRecipe.value(), false, false);
                     putFluidOutputs(activeRecipe.value(), false, false);
-                    clearLocks();
                     usedEnergy = 0;
+                    // 2.5.14: the outputs stay machine-locked until the next tick's
+                    // resetFinishedState(), which is what lets the GUI report 100% first.
+                    // Clearing the locks here (as this path used to) would blank the
+                    // progress bar on the completion tick.
                     finishedRecipe = true;
+                    craftFinished = true;
                     behavior.onCraft();
                 }
             } else if (behavior.isOverdriving()) {
@@ -283,7 +304,7 @@ public class CrafterComponentMixin {
 
         // Per-recipe efficiency accumulation: only the currently running recipe's
         // progress is touched (each recipe keeps its own "thread" of overclock).
-        if (finishedRecipe && activeRecipe != null) {
+        if (craftFinished && activeRecipe != null) {
             smfcore$efficiencyByRecipe.merge(activeRecipe.id(), recipeEnergy, Long::sum);
         } else if (eu < recipeMaxEu && activeRecipe != null) {
             long current = smfcore$efficiencyFor(activeRecipe.id());
