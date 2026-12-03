@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "smfcore:gt_ctm",
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "all": "modern_industrialization:block/cupronickel_coil_lit",
+    "particle": "modern_industrialization:block/cupronickel_coil_lit",
+    "ctm": "modern_industrialization:block/cupronickel_coil_lit_ctm",
+    "emissive": "modern_industrialization:block/cupronickel_coil_bloom",
+    "emissive_ctm": "modern_industrialization:block/cupronickel_coil_bloom_ctm"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "casing": "steel",
+  "default_overlays": {
+    "side": "modern_industrialization:block/hatch_io/io_face_both",
+    "output": "modern_industrialization:block/hatch_io/io_face_both"
+  },
+  "loader": "modern_industrialization:machine"
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "smfcore:gt_ctm",
+  "textures": {
+    "all": "modern_industrialization:block/frostproof_machine_casing",
+    "particle": "modern_industrialization:block/frostproof_machine_casing",
+    "ctm": "modern_industrialization:block/frostproof_machine_casing_ctm"
+  }
+}

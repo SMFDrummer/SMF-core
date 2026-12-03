@@ -1,0 +1,7 @@
+{
+  "casing": "superconductor",
+  "default_overlays": {
+    "side": "modern_industrialization:block/hatch_io/energy_in_face_superconductor"
+  },
+  "loader": "modern_industrialization:machine"
+}

@@ -1,0 +1,8 @@
+{
+  "casing": "superconductor",
+  "default_overlays": {
+    "side": "modern_industrialization:block/hatch_io/energy_out_core_superconductor",
+    "output": "modern_industrialization:block/hatch_io/energy_out_face_superconductor"
+  },
+  "loader": "modern_industrialization:machine"
+}

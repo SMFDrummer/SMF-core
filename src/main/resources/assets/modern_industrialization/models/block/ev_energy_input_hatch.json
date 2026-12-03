@@ -1,0 +1,7 @@
+{
+  "casing": "ev",
+  "default_overlays": {
+    "side": "modern_industrialization:block/hatch_io/energy_in_face_ev"
+  },
+  "loader": "modern_industrialization:machine"
+}

@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "#c:ingots/cobalt"
+    "#c:ingots/cobalt",
+    "#c:ingots/adamantine"
   ]
 }

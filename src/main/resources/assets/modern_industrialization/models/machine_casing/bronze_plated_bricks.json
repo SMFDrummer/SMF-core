@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "smfcore:gt_ctm",
+  "textures": {
+    "all": "modern_industrialization:block/bronze_plated_bricks",
+    "particle": "modern_industrialization:block/bronze_plated_bricks",
+    "ctm": "modern_industrialization:block/bronze_plated_bricks_ctm"
+  }
+}

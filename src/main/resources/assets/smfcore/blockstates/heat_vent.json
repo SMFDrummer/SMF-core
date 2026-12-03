@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "smfcore:block/heat_vent"
+    },
+    "active=true": {
+      "model": "smfcore:block/heat_vent_active"
+    }
+  }
+}

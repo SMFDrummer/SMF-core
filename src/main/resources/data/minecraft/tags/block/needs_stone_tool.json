@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "smfcore:carnallite_ore"
+    "smfcore:carnallite_ore",
+    "smfcore:heat_vent"
   ]
 }

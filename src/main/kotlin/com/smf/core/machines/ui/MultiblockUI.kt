@@ -148,12 +148,13 @@ class MultiblockUIContext(
         val title = current.mapIndexed { index, value ->
             lines[index].translations()[value]
         }.reduce { left, right -> left.copy().append(" / ").append(right) }
-        val first = current.first()
+        // A line that sits at one end of its range must not disable the buttons on its own: the large tank
+        // registers three lines and the buttons are shared by all of them, so any movable line keeps them live.
         return ShapeSelectionPresentation(
             title,
             lines.first().useArrows(),
-            first > 0,
-            first < lines.first().numValues() - 1,
+            current.indices.any { it -> current[it] > 0 },
+            current.indices.any { it -> current[it] < lines[it].numValues() - 1 },
         )
     }
 
@@ -262,16 +263,36 @@ class MultiblockUIContext(
     /** Currently selected shape index. */
     fun shapeIndex(): Int = activeShapeComponent?.getActiveShapeIndex() ?: 0
 
-    /** Switch the active shape on the server. */
-    fun incrementShape(delta: Int) {
+    /**
+     * How many independently adjustable size lines the machine registers.
+     *
+     * Machines that only have a single size (most multiblocks) register one line; the large tank registers
+     * three (width, height, depth).
+     */
+    fun shapeLineCount(): Int {
+        val selection = (be as? MachineBlockEntity)?.guiComponents?.getNullable(ShapeSelection::class.java)
+            ?: return 1
+        return selection.params.size.coerceAtLeast(1)
+    }
+
+    /**
+     * Step one size line of the shape selection.
+     *
+     * [line] is clamped against the number of registered lines, so a caller can pass an index derived from
+     * the click modifiers without checking the count itself.
+     */
+    fun incrementShape(line: Int, delta: Int) {
         val multiblock = be ?: return
         val selection = (be as? MachineBlockEntity)?.guiComponents?.getNullable(ShapeSelection::class.java)
         if (selection != null) {
-            selection.behavior.handleClick(0, delta)
+            selection.behavior.handleClick(line.coerceIn(0, selection.params.size - 1), delta)
         } else {
             activeShapeComponent?.incrementShape(multiblock, delta)
         }
     }
+
+    /** Switch the active shape on the server. */
+    fun incrementShape(delta: Int) = incrementShape(0, delta)
 
     private fun readLongField(name: String): Long? {
         var type: Class<*>? = be?.javaClass

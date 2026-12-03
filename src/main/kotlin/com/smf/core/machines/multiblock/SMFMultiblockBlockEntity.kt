@@ -250,11 +250,16 @@ abstract class SMFMultiblockBlockEntity(
         // Never touch the level here. setRemoved() also runs while a chunk unloads, and both
         // getBlockState() on a not-yet-loaded neighbour and setBlockAndUpdate()'s neighbour
         // updates would synchronously load that chunk back — the chunk system is mid-unload at
-        // that point, so this deadlocks and can leave the save inconsistent. The restore is
-        // recorded instead and applied on the next server tick (see SMFHiddenBlockRestore).
+        // that point, so this deadlocks and can leave the save inconsistent. The member positions
+        // are derived from the shape template alone (no level access at all) and the reset happens
+        // on the next server tick (see SMFMemberStateRestore).
         val world = level
         if (world is ServerLevel) {
-            SMFHiddenBlockRestore.enqueue(world, worldPosition, getOrientation().facingDirection, smfShape)
+            val facing = getOrientation().facingDirection
+            val members = smfShape.template.simpleMembers.keys.map {
+                ShapeMatcher.toWorldPos(worldPosition, facing, it)
+            }
+            SMFMemberStateRestore.enqueue(world, worldPosition, members)
         }
     }
 

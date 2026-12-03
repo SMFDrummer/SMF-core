@@ -4,10 +4,14 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.143'
     id 'idea'
 
-    // Adds the Kotlin Gradle plugin
-    id 'org.jetbrains.kotlin.jvm' version '2.0.0'
+    // Adds the Kotlin Gradle plugin.
+    // This MUST match the Kotlin version pulled in transitively by the mod dependencies (currently
+    // 2.1.21 via kotlinforforge / LDLib2). A mismatch makes the Kotlin compiler frontend run against
+    // a stdlib it was not built for, and the IDE then reports bogus errors such as
+    // "Cannot access 'java.lang.Object' which is a supertype of 'org.apache.logging.log4j.Logger'".
+    id 'org.jetbrains.kotlin.jvm' version "$kotlin_version"
     // OPTIONAL Kotlin Serialization plugin
-    id 'org.jetbrains.kotlin.plugin.serialization' version '2.0.0'
+    id 'org.jetbrains.kotlin.plugin.serialization' version "$kotlin_version"
 }
 
 tasks.named('wrapper', Wrapper).configure {
@@ -186,6 +190,11 @@ configurations {
 }
 
 dependencies {
+    // Pin the Kotlin stdlib to the same version as the Kotlin Gradle plugin. Without this the
+    // stdlib version is decided by whatever transitive dependency happens to request the highest
+    // one, which can silently move out from under the compiler.
+    implementation "org.jetbrains.kotlin:kotlin-stdlib:${kotlin_version}"
+
     // Kotlin for Forge - Updated to 5.9.0 (latest for 1.21.1)
     implementation 'thedarkcolour:kotlinforforge-neoforge:5.9.0'
 

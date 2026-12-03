@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "active=false": { "model": "smfcore:block/coil/superconductor_coil" },
+    "active=true": { "model": "smfcore:block/coil/superconductor_coil_lit" }
+  }
+}

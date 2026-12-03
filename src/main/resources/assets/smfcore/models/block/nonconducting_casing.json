@@ -1,8 +1,9 @@
 {
-  "parent": "minecraft:block/cube_bottom_top",
+  "parent": "minecraft:block/block",
+  "loader": "smfcore:gt_ctm",
   "textures": {
-    "bottom": "smfcore:block/nonconducting_casing_bottom",
-    "top": "smfcore:block/nonconducting_casing_top",
-    "side": "smfcore:block/nonconducting_casing"
+    "all": "smfcore:block/nonconducting_casing",
+    "particle": "smfcore:block/nonconducting_casing",
+    "ctm": "smfcore:block/nonconducting_casing_ctm"
   }
 }

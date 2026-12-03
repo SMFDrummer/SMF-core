@@ -1,6 +1,9 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/block",
+  "loader": "smfcore:gt_ctm",
   "textures": {
-    "all": "smfcore:block/tempered_glass"
+    "all": "smfcore:block/tempered_glass",
+    "particle": "smfcore:block/tempered_glass",
+    "ctm": "smfcore:block/tempered_glass_ctm"
   }
 }

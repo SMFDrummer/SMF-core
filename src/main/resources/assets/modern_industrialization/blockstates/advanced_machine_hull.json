@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "modern_industrialization:block/advanced_machine_hull" },
+    "facing=east": { "model": "modern_industrialization:block/advanced_machine_hull", "y": 90 },
+    "facing=south": { "model": "modern_industrialization:block/advanced_machine_hull", "y": 180 },
+    "facing=west": { "model": "modern_industrialization:block/advanced_machine_hull", "y": 270 }
+  }
+}

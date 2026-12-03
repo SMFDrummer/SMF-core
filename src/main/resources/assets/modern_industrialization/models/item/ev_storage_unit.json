@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "modern_industrialization:block/machines/electric_storage/ev_item",
+    "top": "modern_industrialization:block/machines/electric_storage/ev_top",
+    "bottom": "modern_industrialization:block/machines/electric_storage/ev_top"
+  }
+}

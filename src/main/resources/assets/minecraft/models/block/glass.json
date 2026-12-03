@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "smfcore:gt_ctm",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "all": "minecraft:block/glass",
+    "ctm": "minecraft:block/glass_ctm",
+    "particle": "minecraft:block/glass"
+  }
+}

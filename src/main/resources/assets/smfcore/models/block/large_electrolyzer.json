@@ -5,9 +5,7 @@
     "front": "smfcore:block/machines/large_electrolyzer/overlay_front",
     "front_active": "smfcore:block/machines/large_electrolyzer/overlay_front_active",
     "item_auto": "modern_industrialization:block/overlays/item_auto",
-    "output": "modern_industrialization:block/overlays/output",
-    "side": "smfcore:block/machines/large_electrolyzer/overlay_side",
-    "side_active": "smfcore:block/machines/large_electrolyzer/overlay_side_active"
+    "output": "modern_industrialization:block/overlays/output"
   },
   "loader": "modern_industrialization:machine"
 }

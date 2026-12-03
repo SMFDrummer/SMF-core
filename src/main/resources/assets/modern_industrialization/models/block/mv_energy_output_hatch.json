@@ -1,0 +1,8 @@
+{
+  "casing": "mv",
+  "default_overlays": {
+    "side": "modern_industrialization:block/hatch_io/energy_out_core_mv",
+    "output": "modern_industrialization:block/hatch_io/energy_out_face_mv"
+  },
+  "loader": "modern_industrialization:machine"
+}

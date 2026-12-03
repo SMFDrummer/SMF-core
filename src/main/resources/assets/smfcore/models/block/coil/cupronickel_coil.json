@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "smfcore:gt_ctm",
+  "textures": {
+    "all": "modern_industrialization:block/cupronickel_coil",
+    "particle": "modern_industrialization:block/cupronickel_coil",
+    "ctm": "modern_industrialization:block/cupronickel_coil_ctm"
+  }
+}

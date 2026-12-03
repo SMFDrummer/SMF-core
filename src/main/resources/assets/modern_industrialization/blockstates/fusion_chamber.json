@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "modern_industrialization:block/fusion_chamber"
+    },
+    "active=true": {
+      "model": "modern_industrialization:block/fusion_chamber_active"
+    }
+  }
+}

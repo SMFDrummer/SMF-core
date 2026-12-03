@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "modern_industrialization:block/barrel/stainless_steel_top",
+    "bottom": "modern_industrialization:block/barrel/stainless_steel_bottom",
+    "side": "modern_industrialization:block/barrel/stainless_steel_side"
+  }
+}

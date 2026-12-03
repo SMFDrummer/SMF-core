@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "#c:dusts/tungsten_carbide",
+    "#c:dusts/silicon_carbide",
     "#c:dusts/cobalt",
     "#c:dusts/talonite",
     "#c:dusts/fluorite",

@@ -1,0 +1,13 @@
+{
+    "parent": "minecraft:block/block",
+    "loader": "smfcore:gt_ctm",
+    "textures": {
+        "all": "modern_industrialization:block/pipe_casing/bronze_side",
+        "particle": "modern_industrialization:block/pipe_casing/bronze_side",
+        "ctm": "modern_industrialization:block/pipe_casing/bronze_side_ctm",
+        "top": "modern_industrialization:block/pipe_casing/bronze_top",
+        "top_ctm": "modern_industrialization:block/pipe_casing/bronze_top_ctm",
+        "bottom": "modern_industrialization:block/pipe_casing/bronze_top",
+        "bottom_ctm": "modern_industrialization:block/pipe_casing/bronze_top_ctm"
+    }
+}

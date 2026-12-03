@@ -9,8 +9,29 @@
     "CrafterComponentMixin",
     "SlotTypeMixin",
     "MachineBlockMixin",
+    "MIBlockCoilMixin",
+    "TankFacingMixin",
     "ShapeMatcherMixin",
+    "CraftingMultiblockActiveMembersMixin",
+    "GeneratorMultiblockActiveMembersMixin",
+    "HatchActiveFlagMixin",
+    "IsActiveComponentRemeshMixin",
+    "MachineBlockEntityActiveFlagMixin",
+    "StorageUnitLevelMixin",
+    "MultiblockMachineRemovalMixin",
+    "EbfTierKubeJSProxyMixin",
+    "EbfTierLoadedKubeJSProxyMixin",
+    "EbfCoilTierCapMixin",
+    "ActiveShapeAccessorMixin",
+    "MultiblockMachinesFusionCasingMixin",
     "LDLib2SceneInputMixin"
+  ],
+  "client": [
+    "BarrelIconOffsetMixin",
+    "BarrelTextOffsetMixin",
+    "GtBloomStaleHaloMixin",
+    "MachineEnergyLevelModelDataMixin",
+    "MachineBERFrontlessActiveMixin"
   ],
   "injectors": {
     "defaultRequire": 1

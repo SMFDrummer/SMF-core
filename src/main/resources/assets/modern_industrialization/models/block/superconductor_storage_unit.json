@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "smfcore:energy_cube",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "side": "modern_industrialization:block/machines/electric_storage/superconductor_side",
+    "top": "modern_industrialization:block/machines/electric_storage/superconductor_top",
+    "bottom": "modern_industrialization:block/machines/electric_storage/superconductor_top",
+    "output": "modern_industrialization:block/hatch_io/energy_out_face_superconductor",
+    "particle": "modern_industrialization:block/machines/electric_storage/superconductor_top"
+  }
+}

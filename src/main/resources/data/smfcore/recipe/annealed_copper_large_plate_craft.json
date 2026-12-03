@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xx",
+    "xx"
+  ],
+  "key": {
+    "x": {
+      "item": "modern_industrialization:annealed_copper_plate"
+    }
+  },
+  "result": {
+    "id": "smfcore:annealed_copper_large_plate"
+  }
+}

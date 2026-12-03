@@ -1,5 +1,5 @@
 {
-  "casing": "heatproof_machine_casing",
+  "casing": "smfcore:high_temperature_smelting_machine_casing",
   "default_overlays": {
     "fluid_auto": "modern_industrialization:block/overlays/fluid_auto",
     "front": "smfcore:block/machines/electric_fritting_furnace/overlay_front",

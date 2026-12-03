@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "smfcore:gt_ctm",
+  "textures": {
+    "all": "smfcore:block/fusion_casing",
+    "particle": "smfcore:block/fusion_casing",
+    "ctm": "smfcore:block/fusion_casing_ctm"
+  }
+}

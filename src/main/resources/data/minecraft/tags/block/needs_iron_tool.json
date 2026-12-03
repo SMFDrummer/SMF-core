@@ -5,6 +5,8 @@
     "smfcore:deepslate_cobalt_ore",
     "smfcore:stainless_steel_machine_pipe_casing",
     "smfcore:steel_machine_pipe_casing",
-    "smfcore:stainless_steel_scaffolding"
+    "smfcore:stainless_steel_scaffolding",
+    "smfcore:titanium_scaffolding",
+    "smfcore:titanium_machine_pipe_casing"
   ]
 }

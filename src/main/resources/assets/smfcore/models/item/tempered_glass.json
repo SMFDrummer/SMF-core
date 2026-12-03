@@ -1,3 +1,6 @@
 {
-  "parent": "smfcore:block/tempered_glass"
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "smfcore:block/tempered_glass"
+  }
 }

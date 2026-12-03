@@ -17,6 +17,19 @@
     "smfcore:nonconducting_casing",
     "smfcore:electrolytic_cell",
     "smfcore:fluorite_ore",
-    "smfcore:deepslate_fluorite_ore"
+    "smfcore:deepslate_fluorite_ore",
+    "smfcore:heat_vent",
+    "smfcore:high_temperature_smelting_machine_casing",
+    "smfcore:titanium_scaffolding",
+    "smfcore:titanium_machine_pipe_casing",
+    "smfcore:fusion_casing",
+    "smfcore:large_electrolyzer",
+    "smfcore:large_gas_generator",
+    "smfcore:cryogenic_fractionation_tower",
+    "smfcore:large_chemical_bath",
+    "smfcore:large_autoclave",
+    "smfcore:large_vacuum_freezer",
+    "smfcore:hyper_pressure_reactor",
+    "smfcore:rotating_glass_reactor"
   ]
 }

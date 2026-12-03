@@ -59,6 +59,14 @@ object SMFBlocks {
         )
     })
 
+    // Decorative vent: an aluminium frame around an annealed copper fin stack, with a redstone
+    // driven active state (the copper core glows). GTCEu's heat vent is a plain casing built on
+    // IRON_BLOCK properties (5.0 destroy time, 6.0 blast resistance, metal sound, correct tool for
+    // drops), so this copies the iron block outright for its mining behaviour.
+    val HEAT_VENT: DeferredBlock<HeatVentBlock> = REGISTRY.register("heat_vent", Supplier {
+        HeatVentBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK))
+    })
+
     val STAINLESS_STEEL_MACHINE_PIPE_CASING: DeferredBlock<Block> = REGISTRY.register("stainless_steel_machine_pipe_casing", Supplier {
         Block(
             BlockBehaviour.Properties.of()
@@ -90,6 +98,16 @@ object SMFBlocks {
         TemperedGlassBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS).requiresCorrectToolForDrops())
     })
 
+    val HIGH_TEMPERATURE_SMELTING_MACHINE_CASING: DeferredBlock<Block> =
+        REGISTRY.register("high_temperature_smelting_machine_casing", Supplier {
+            Block(
+                BlockBehaviour.Properties.of()
+                    .strength(3.0f, 4.0f)
+                    .sound(SoundType.METAL)
+                    .requiresCorrectToolForDrops()
+            )
+        })
+
     val NONCONDUCTING_CASING: DeferredBlock<Block> = REGISTRY.register("nonconducting_casing", Supplier {
         Block(
             BlockBehaviour.Properties.of()
@@ -99,8 +117,39 @@ object SMFBlocks {
         )
     })
 
-    val ELECTROLYTIC_CELL: DeferredBlock<Block> = REGISTRY.register("electrolytic_cell", Supplier {
+    /**
+     * Fusion casing: GregTech's `gtceu:fusion_casing`, ported verbatim.
+     *
+     * GregTech does declare an `active` state on it, but the bloom layer it swaps in
+     * (`fusion_casing_bloom.png`) is an empty 16x16 -- 126 bytes, not one opaque pixel -- so the
+     * block never changes appearance. It is kept a plain decorative block on purpose: an
+     * [ActiveCasingBlock] would be swept by the "light up every member" pass, and a fusion reactor
+     * shell is about a thousand blocks, so the whole shell would be re-sent whenever the reactor
+     * starts or stops -- for a state that would be a no-op anyway.
+     *
+     * It has two jobs: decoration, and the wall of the fusion reactor
+     * (`MultiblockMachinesFusionCasingMixin` swaps MI's `highly_advanced_machine_hull` shape member
+     * for this block).
+     */
+    val FUSION_CASING: DeferredBlock<Block> = REGISTRY.register("fusion_casing", Supplier {
         Block(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .strength(5.0f, 10.0f)
+                .sound(SoundType.METAL)
+                .requiresCorrectToolForDrops()
+        )
+    })
+
+    /**
+     * Electrolytic cell: the cell wall of the large electrolyzer.
+     *
+     * GregTech's own cell carries an `active` blockstate that swaps in an animated glow texture, and
+     * so does this one (see [ActiveCasingBlock] and `CraftingMultiblockActiveMembersMixin`). The
+     * artwork is GregTech's, copied verbatim by `tools/build-electrolytic-cell.ps1`.
+     */
+    val ELECTROLYTIC_CELL: DeferredBlock<ActiveCasingBlock> = REGISTRY.register("electrolytic_cell", Supplier {
+        ActiveCasingBlock(
             BlockBehaviour.Properties.of()
                 .strength(3.0f, 4.0f)
                 .sound(SoundType.METAL)

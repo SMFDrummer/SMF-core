@@ -1,0 +1,9 @@
+{
+  "casing": "mv",
+  "default_overlays": {
+    "side": "modern_industrialization:block/hatch_io/fluid_side",
+    "fluid_auto": "modern_industrialization:block/hatch_io/fluid_auto_input",
+    "output": "modern_industrialization:block/hatch_io/fluid_face_input"
+  },
+  "loader": "modern_industrialization:machine"
+}

@@ -1,0 +1,8 @@
+{
+  "casing": "nuclear_casing",
+  "default_overlays": {
+    "top": "modern_industrialization:block/hatch_io/io_face_both",
+    "fluid_auto": "modern_industrialization:block/hatch_io/nuclear_fluid_auto"
+  },
+  "loader": "modern_industrialization:machine"
+}

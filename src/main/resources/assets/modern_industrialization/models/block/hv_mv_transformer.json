@@ -1,0 +1,11 @@
+{
+  "casing": "hv",
+  "default_overlays": {
+    "bottom": "modern_industrialization:block/machines/transformer/overlay_out",
+    "output": "modern_industrialization:block/machines/transformer/overlay_in_hv",
+    "side": "modern_industrialization:block/machines/transformer/overlay_out",
+    "top": "modern_industrialization:block/machines/transformer/overlay_out"
+  },
+  "loader": "modern_industrialization:machine",
+  "no_overlay_on_output_side": true
+}

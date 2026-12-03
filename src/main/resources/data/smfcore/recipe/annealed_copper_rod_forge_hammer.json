@@ -1,0 +1,10 @@
+{
+  "type": "modern_industrialization:forge_hammer",
+  "ingredient": {
+    "item": "modern_industrialization:annealed_copper_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "smfcore:annealed_copper_rod"
+  }
+}

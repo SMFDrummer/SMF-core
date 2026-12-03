@@ -1,0 +1,25 @@
+{
+  "type": "modern_industrialization:assembler",
+  "eu": 8,
+  "duration": 200,
+  "item_inputs": [
+    {
+      "item": "modern_industrialization:aluminum_plate",
+      "amount": 4
+    },
+    {
+      "item": "smfcore:annealed_copper_large_plate",
+      "amount": 4
+    },
+    {
+      "item": "smfcore:annealed_copper_rod",
+      "amount": 1
+    }
+  ],
+  "item_outputs": [
+    {
+      "item": "smfcore:heat_vent",
+      "amount": 2
+    }
+  ]
+}

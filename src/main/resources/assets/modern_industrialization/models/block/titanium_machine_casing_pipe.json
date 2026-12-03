@@ -1,0 +1,9 @@
+{
+    "parent": "minecraft:block/block",
+    "loader": "smfcore:gt_ctm",
+    "textures": {
+        "all": "modern_industrialization:block/pipe_casing/titanium_all",
+        "particle": "modern_industrialization:block/pipe_casing/titanium_all",
+        "ctm": "modern_industrialization:block/pipe_casing/titanium_all_ctm"
+    }
+}

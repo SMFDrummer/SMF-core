@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "smfcore:block/high_temperature_smelting_machine_casing"
+  }
+}

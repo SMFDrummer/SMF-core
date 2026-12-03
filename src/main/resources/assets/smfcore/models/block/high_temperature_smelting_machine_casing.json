@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "smfcore:gt_ctm",
+  "textures": {
+    "all": "smfcore:block/high_temperature_smelting_machine_casing",
+    "particle": "smfcore:block/high_temperature_smelting_machine_casing",
+    "ctm": "smfcore:block/high_temperature_smelting_machine_casing_ctm"
+  }
+}

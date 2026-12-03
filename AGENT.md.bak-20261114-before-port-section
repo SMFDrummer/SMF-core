@@ -1,0 +1,238 @@
+# 项目说明
+本项目为基于 Neoforge1.21.1 开发的 Modern-industrialization 附属模组项目，使用的主要语言为 kotlin
+本项目采用 vibecoding 此前的聊天记录存储在 .refer/.ignored/neoforge-1-21-1-modern-industrialization-deepseek-v4-flash.json 与 .refer/.ignored/neoforge-1-21-1-modern-industrialization-gpt-5.6.md
+
+# .refer 文件夹说明
+.refer/Create-mc1.21.1-dev为机械动力源码参考，主要为本模组中的多方块旋转动画部分提供源码参考
+.refer/CTMI为新式MI主要风格贴图集，里面也包含了athena连接材质的配置，部分需要制作连接纹理的方块需要在这里参考格式和纹理结构
+.refer/GregTech-Modern-1.21为格雷科技源码参考
+.refer/Modern-Industrialization-1.21.x为主模组源码参考
+.refer/Extended-Industrialization-1.21.1为官方附属源码参考
+.refer/MI-Tweaks-1.21.1为官方调整工具源码参考
+.refer/Mekanism-1.21.x为Mekanism部分纹理物品信息的源码参考
+.refer/Industrialization-Overdrive-master为Industrialization-Overdrive模组源码参考
+.refer/tesseract-neoforge-1.21.1为MI前置源码参考
+.refer/miviewer多方块预览功能源码参考
+.refer/LDLib2-1.21为我正在进行创新的UI库源码参考，Agent入口点为.refer/LDLib2-1.21/doc/ui/agent_guide.md，目前优先采用Kotlin Dsl
+
+请勿参考MI原模组贴图纹理（Maven缓存）
+请勿拆解MI原模组参考纹理（Maven缓存）
+
+# Agent 验证与上下文约束
+
+代码修改后的自动验证仅允许执行 `./gradlew build`（Windows 环境为 `./gradlew.bat build`），用于确认项目能够编译构建且不存在语法错误。禁止 Agent 启动、操作或以任何方式执行 `runClient`；游戏内运行与灰度测试由用户自行完成。
+
+若任务因缓存清理或上下文压缩而续接，续接提示必须明文要求 Agent 优先完整阅读本 `AGENT.md`，再继续分析或修改项目。
+
+# GregTech 连接纹理支持（smfcore:gt_ctm）
+
+`src/main/java/com/smf/core/client/model/gtctm/` 下的几何加载器让本模组直接渲染格雷的 32×32
+连接纹理大图，资源包放原图即可，不再需要切成 athena 的五张碎图。模型 JSON 契约：
+
+```json
+{
+  "parent": "minecraft:block/block",
+  "loader": "smfcore:gt_ctm",
+  "textures": {
+    "all":      "<namespace>:block/<id>",
+    "particle": "<namespace>:block/<id>",
+    "ctm":      "<namespace>:block/<id>_ctm"
+  }
+}
+```
+
+- `parent` 必须写，否则拿不到 display 变换，手持时会显示成一个巨大方块。
+- **用了 `loader` 的模型不能当物品模型用，也不能让物品模型继承它。** NeoForge 烘焙物品模型时
+  取父模型的 `BlockModel#getElements()`，而带自定义几何的模型返回**空列表**
+  （`BlockModel: if (customData.hasCustomGeometry()) return Collections.emptyList();`），
+  于是物品烘出 0 个 quad，在手上和物品栏里彻底看不见。所以每个改用 `smfcore:gt_ctm` 的方块
+  都必须在资源包里额外放一个纯方块 `models/item/<id>.json`：
+  ```json
+  { "parent": "minecraft:block/cube_all",
+    "textures": { "all": "<namespace>:block/<id>" } }
+  ```
+  漏了这个，物品会回退到模组自己的模型（例如 MI 线圈的 `cube_column`，看起来像「没换过」）。
+- **`textures` 里绝对不能出现 `gtceu:` 命名空间的贴图。** 格雷会对任何采样了带
+  `{"gtceu":{"connection_texture":…}}` mcmeta 贴图的模型执行
+  `ModelEventHelper.onModifyBakingResult`，把整个烘焙模型替换成它自己的 `CTMBakedModel`；
+  该包装器不保留传入的 `ModelData`，MI 于是拿不到 `MachineModelClientData`，
+  `frontDirection` 回落到 NORTH，机器正面 overlay 被贴到北面（玩家站南面就看到背面）。
+  正确做法：把格雷的基础贴图与大图**逐字节复制**进资源包，用本包命名空间引用。
+- 大图格子语义（已由 `CTMMeshBuilder` 源码定案）：`h` = 该象限水平侧邻居连通、`v` = 竖直侧、
+  `d` = 对角。`!h&&!v` → 普通图对应象限；`h&&v&&d` → 大图 `(row, col)`；`h&&v&&!d` →
+  `(row+2, col+2)`；`h&&!v` → `(row, col+2)`；`!h&&v` → `(row+2, col)`。格子像素矩形
+  `x = 8*col`、`y = 8*row`。注意 `row` 是**竖直**象限、`col` 是**水平**象限，写反就会出现
+  「边框跑到墙中央」。
+- 连通判定走 `GtCtmSurface.keyOf(...)` 的「表面键」而不是方块身份：机器方块回报自己的
+  casing，普通方块回报模型 casing 或方块 id，因此机壳墙能穿过机器继续连接。
+- 生成与维护工具：`tools/build-gt-ctm-casing.ps1`（表驱动，支持 `-Name` / `-WhatIf` /
+  `-MachineShell plain|ctm`）。`-MachineShell plain` 是应急回退，把机器外壳钉回纯
+  `cube_all`。新增一个方块只需在 `$Table` 加一行（`Ns` 命名空间 + 格雷源路径 + 两个 MD5）；
+  `Ns` 必须是方块**自己**的命名空间（MI 机壳写 `modern_industrialization`，`smfcore`
+  的方块如 `tempered_glass` 写 `smfcore`）。
+- 半透明方块（`tempered_glass`）：`CONNECTIONS` 的 bit 48..53 记录「该面正后方的方块是否
+  同一表面」，`getQuads` 命中就返回空表——不剔除的话玻璃墙每条缝都会把边框画两遍。
+  渲染层仍由 `ItemBlockRenderTypes.setRenderLayer(..., RenderType.translucent())` 决定
+  （`SMFCore.kt`），`IBakedModelExtension#getRenderTypes` 默认就查它，不用另写。
+- MI 的机器外壳取自 `models/machine_casing/<casing key>.json`（`MachineBakedModel.getCasingModel`），
+  想让机器也带连接纹理就写这个文件，不要改 `blockstates/`。不是机壳的方块（线圈、玻璃）
+  绝不能写这个文件——MI 永远不会去加载它。
+
+# 资源包工具约定
+
+- 资源包位于 `run/resourcepacks/GregTech-Refreshed-SMF/`，覆盖 `modern_industrialization` /
+  `smfcore` / `extended_industrialization` / `industrialization_overdrive` 四个命名空间。
+- **一个脚本只管理它自己产出的文件。** 历史上把多个物品塞进同一张映射表，跑一次就覆盖了
+  别人（含用户手改）的产物。不要把某工具的条目并进另一个工具的表。
+- 动手前把目标备份到 `%TEMP%\<任务名>-before\`，**备份路径必须带来源根**（如 `<mod>` /
+  `<pack>` 子目录），否则同名相对路径会互相吞掉，回滚点会失效。
+- 旧的 athena 五块方案（`athena:loader` + `athena:ctm` + `ctm/0..4.png`）**槽位语义容易写错**：
+  athena 按 `particle=0, empty=1, center=2, vertical=3, horizontal=4` 取图；若按
+  `empty, vertical, horizontal, center, particle` 的顺序写盘，墙内部方块（取 `empty`）拿到的
+  其实是「左右边框」那张，于是墙体内部出现竖线。能用 `smfcore:gt_ctm` 的方块优先迁移。
+- 收尾必跑 `powershell -NoProfile -ExecutionPolicy Bypass -File tools/validate-gt-pack.ps1`，
+  期望以 `VALIDATION PASSED` 结束；恒有 1 条良性警告（`gravichestplate` 不在包内）。
+- **MC Asset MCP（`mc-asset` 那套工具）是「专用纹理工具」，不属于构建流水线。** 用户明确要求
+  不要把它接进 `tools/build-*.ps1`，也不要在一次调用里连带影响其他纹理：它只能针对**单张**
+  文件按需使用（`preview_asset` 看 ASCII、`compare_assets` 做像素级比对、`tile_asset` 看接缝、
+  `palette_asset` / `analyze_asset` 看色阶与 alpha），且写盘类操作（`transform` / `recolor` /
+  `quantize` / `generate` / `mcmeta` / `pack init`）一律只在显式给出的**单个** `outputPath`
+  落盘，永不指回资源包目录。它与代码无关，别拿它替代 `validate-gt-pack.ps1`——它看不到模组
+  与 athena 的 `ctm_textures`，会把叠加式资源包里的正常引用报成 `PACK_BROKEN_REFERENCE`。
+
+# 脚本与 PowerShell 5.1 陷阱
+
+- 变量名**大小写不敏感**：`$B`（Bitmap）被循环变量 `$b`（Color）覆盖后不会报错，会静默算错。
+- 数组字面量里的减法要先算好：`@(0, 1, $Size - 2, $Size - 1)` 会被解析成减法表达式。
+- 二维数组索引不要直接当方法实参，改用一维扁平数组（`index = y * Size + x`）。
+- `ConvertFrom-Json` 不接受含 `:` 的键（如 `"athena:loader"`），需手写解析。
+- 带中文注释的 `.ps1` 若以无 BOM UTF-8 保存，会被按 ANSI 解码而语法报错；脚本注释用英文。
+- 写盘时 GDI+ 会占住源文件句柄：先写 `.new` 再 `Move-Item`。
+- 一次性诊断脚本统一命名 `tools/_probe-*.ps1`，用完即删。
+
+## Coils and the "active" state
+
+GregTech's coils glow while the machine runs. MI builds coils as plain `Block`s, so
+`smfcore` adds the state:
+
+- `com.smf.core.blocks.ActiveCasingBlock` declares `active` and implements `ActiveBlock`.
+  It is the shared class for every "lights up while the machine runs" block: MI coils (through
+  the mixin below), `smfcore:electrolytic_cell` and, in Kotlin form, `HeatVentBlock`.
+- `MIBlockCoilMixin` swaps the block constructor for MI ids ending in `_coil`. It has to run
+  in `MIBlock#block`: `Block#createBlockStateDefinition` fires during the constructor, at
+  which point nothing knows the block is a coil.
+- `CraftingMultiblockActiveMembersMixin` (already used by the heat vent) flips `active` on
+  every member for as long as the controller is processing.
+- The blockstate ships in BOTH layers: the pack copy wins and is what the game loads, the mod
+  copy keeps coils working without the pack. Both are generated by
+  `tools/build-gt-ctm-coil.ps1`.
+
+`tools/build-gt-ctm-coil.ps1` also bakes GT's bloom into `<id>_lit.png` / `<id>_lit_ctm.png`
+by straight-alpha compositing (exactly what GT's translucent second layer does), so the lit state
+looks identical to GregTech's. The one difference: no emissive light level, so the glow does not
+survive total darkness. Coils are NOT in `tools/build-gt-ctm-casing.ps1` nor in
+`tools/gt-mapping.ps1` -- either would rebuild an athena set and a single-variant blockstate
+over the two-state coil.
+
+`smfcore:electrolytic_cell` follows the same pattern with a real animated texture instead of a
+composited one: GT ships `electrolytic_cell_active.png` as a 16x32 two-frame strip with
+`{"interpolate": true, "frametime": 20}`, so `tools/build-electrolytic-cell.ps1` copies both
+textures and GT's own `.mcmeta` verbatim. Never rebuild that `.mcmeta` by hand -- the timing is the
+original art. It ships mod-side only; the pack has no electrolytic cell assets on purpose.
+## Tanks: GregTech container geometry and a facing property
+
+`tools/build-tanks.ps1` rebuilds the eight MI tanks (`iron` / `bronze` / `steel` / `aluminum` /
+`stainless_steel` / `titanium` / `quantum` / `creative`) on GregTech's creative-tank container
+geometry: the twelve elements of `gtceu:block/machine/template/quantum/quantum_container`, with
+`parent: minecraft:block/block` and `render_type: cutout_mipped`. GregTech's `side` texture is a
+16x160 ten-frame strip and its `top` is a static 16x16 plate, which is why the front is the animated
+face and every other face samples `top`.
+
+Tinting treats the GregTech plate as a brightness template: the luminance range of the opaque
+pixels is stretched onto 40%..100% of the material colour and multiplied in. The front glass
+(`overlay_screen_glass`) and the animated overlay (`overlay_creativecontainer_emissive`) are copied
+verbatim and never tinted. `quantum_tank` uses the **iridium** colour (`0x99FEDE`) because MI
+registers that tank under its Iridium material -- GregTech has no "quantum" material.
+
+MI tanks have no block properties at all, so `com.smf.core.mixin.TankFacingMixin` adds
+`BlockStateProperties.HORIZONTAL_FACING`. It injects into `Block#createBlockStateDefinition` and
+`Block#getStateForPlacement` (NOT into `TankBlock`), because a block's state definition is built
+inside the `Block` constructor and MI builds each tank with its own captured block-entity factory --
+replacing the constructor the way `MIBlockCoilMixin` does would throw that factory away. The
+whitelist is `instanceof TankBlock`: MI instantiates that class for exactly those eight tanks, while
+`large_tank` and `configurable_tank` are machines.
+
+The four blockstate variants the property needs are shipped by smfcore as
+`assets/modern_industrialization/blockstates/<tank>.json` (written by `tools/build-tanks.ps1`), so a
+tank still rotates without the resource pack. Model `y` rotations follow vanilla's furnace mapping:
+north 0, east 90, south 180, west 270, with the glass on the model's north face and
+`FACING = context.getHorizontalDirection().getOpposite()` so the front faces the player.
+## Barrel contents icon and text offsets
+
+MI draws a barrel's contents in two of its own renderers, both with offsets that were tuned for MI's
+own side art: `BarrelRenderer` puts the item icon on every visible horizontal side, and
+`DeferredBarrelTextRenderer` (a deferred `AFTER_BLOCK_ENTITIES` pass) puts the item name and the stored
+amount there. MI's side texture has a flat plate across the middle for exactly that purpose; the
+GregTech drum texture has a rim, a hoop, a six pixel stave field and a second hoop instead, so an eight
+pixel icon centred at block y 0.5625 overruns the upper hoop and both text lines land on the rims.
+
+`com.smf.core.mixin.BarrelIconOffsetMixin` and `BarrelTextOffsetMixin` shift those offsets with
+`@Redirect` on the matching `PoseStack.translate(double, double, double)` calls. They live in the
+`client` block of `smfcore.mixins.json` because both targets are client-only MI classes. The ordinals
+are per method body and were verified against the compiled MI jar with `javap -p -c`: in
+`BarrelRenderer#render` the icon is the second `(DDD)V` call (the first is the centring translate); in
+`DeferredBarrelTextRenderer#render` the name base, the name offset, the amount base and the amount
+offset are the second through fifth, because the per-block `translate(int, int, int)` resolves to the
+`float` overload and does not take an ordinal.
+
+Current result, laid out like a flexbox `space-between` with equal padding: face top, 0.08 of padding,
+the item name (0.09 tall), 0.08 of clearance, the eight pixel icon (0.25 to 0.75), 0.08 of clearance,
+the amount (0.09 tall), 0.08 of padding, face bottom -- all four gaps are 0.08 block. The two `_DY`
+constants at the top of each mixin are the only knobs -- 1.0 equals one block, and the icon's constant
+is applied after its `scale(0.5)`, so it counts half blocks.
+
+## Frostproof machine faces (`tools/build-freezer-overlays.ps1`)
+
+The two freezer machines (`modern_industrialization:vacuum_freezer`, `smfcore:large_vacuum_freezer`)
+share one front overlay: MI's own `overlay_front.png` / `overlay_front_active.png` (identical bytes in
+both trees, md5 `367E97EA...` / `003ED62A...`). Both are drawn on top of the casing, so once the
+casing became GregTech's frostproof sheet the old blue-grey panel no longer matched it.
+
+Of that overlay only a **centred square** survives, and it is drawn from scratch rather than kept from
+MI's art: a 10x10 square at x/y 3..12 (an even width is mandatory - an odd one cannot sit on the
+centre of a 16 px face, which is why an earlier 7x7 square looked off centre). Everything outside it
+is alpha 0, so the frostproof casing shows through instead of MI's blue-grey plate:
+
+- a 1 px bezel runs around the square, painted with the casing's own seam lines taken verbatim out of
+  `gtceu/block/casings/solid/machine_casing_frost_proof_ctm.png`: **row 23** is the dark seam that runs
+  horizontally through the horizontal-join cells and **column 21** the dark seam that runs vertically
+  through the vertical-join cells (it sits left of their centre). Neither is one colour - they step
+  through `68,98,101` / `82,110,115` / `99,130,139`. Each seam is longer than an edge, so the script
+  cuts a window out of the middle (`Select-SeamWindow`) and maps pixel *k* of an edge to sample *k*:
+  no resampling, no invented tones. Top and bottom both read row 23 left to right; left and right both
+  read column 21 top to bottom, so the frame is symmetric and the horizontal borders stay continuous;
+- inside the bezel the light fades radially from the centre of the face: weight is
+  `1 - distance / $GlowRadius` normalised so the four pixels nearest the centre reach 1.0. The four
+  corners of the inner square sit outside the inscribed circle and fall to 0, which is what makes the
+  lit area read as a circle rather than a square;
+- idle: bezel plus a flat dark screen (bezel pushed 45% towards black);
+- running: the same field breathes - 48 frames at `frametime` 1, one frame per game tick, over the
+  usual 2.4 s cycle. Colour goes from the screen tone at weight 0 to the accent's peak at weight 1,
+  so the circle fades out towards the rim. Raised cosine, frame 0 dimmest. The animation lives only
+  in `overlay_front_active.png` because MI swaps the two textures on the running flag.
+
+Resize by editing `$SquareFirst` / `$SquareLast` in the script - keep the sum at 15 (the face is 16 px
+wide) or the run aborts with an explicit message. `$BezelWidth` and `$GlowRadius` follow.
+
+The script verifies five things on every run: nothing is opaque outside the square, every square pixel
+is fully opaque, the bezel never changes colour across frames, the centre of the peak frame is more
+than 20 luminance brighter than the rim, and the glow really moves (frame 0 vs frame 24 differ by more
+than 25 luminance).
+
+Accents: MI's own blue (`123,184,210` -> peak `212,255,255`) for the vacuum freezer, GregTech's
+titanium (`0xED8EEA` -> peak `255,214,250`) for the large one. The table at the top of the script is
+the only place to change them. Do not add other machines: every machine has its own front design -
+this script only owns the two freezers.
+
+The script runs from the `[post]` list in `build-gt-pack.ps1` because a `-Clean` build wipes
+`assets/` and would drop the pack-side overrides.

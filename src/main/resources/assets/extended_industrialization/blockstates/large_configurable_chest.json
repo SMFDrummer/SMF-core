@@ -1,0 +1,15 @@
+{
+  "variants": {
+    "": {
+      "model": "extended_industrialization:block/large_configurable_chest"
+    }
+  },
+  "athena:loader": "athena:ctm",
+  "ctm_textures": {
+    "center": "extended_industrialization:block/casings/large_configurable_chest/ctm/3",
+    "empty": "extended_industrialization:block/casings/large_configurable_chest/ctm/0",
+    "horizontal": "extended_industrialization:block/casings/large_configurable_chest/ctm/2",
+    "particle": "extended_industrialization:block/casings/large_configurable_chest/ctm/4",
+    "vertical": "extended_industrialization:block/casings/large_configurable_chest/ctm/1"
+  }
+}

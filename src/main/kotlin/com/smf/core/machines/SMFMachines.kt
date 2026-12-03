@@ -187,30 +187,68 @@ object SMFMachines {
         }
         initialized = true
 
+        // Our own machine shells. A shape template holds a MachineCasing, and MachineCasings.get
+        // throws for a key nobody registered, so every imitation has to exist before the first
+        // shape is built -- which is why these sit above the REI registration instead of next to
+        // the machines that use them. A machine casing is looked up as
+        // assets/<namespace>/models/machine_casing/<path>.json, so the key is the *block* id.
+        MachineCasings.createBlockImitation(
+            SMFCore.id(ElectricFrittingFurnaceBlockEntity.CASING_ID),
+            SMFBlocks.HIGH_TEMPERATURE_SMELTING_MACHINE_CASING::get
+        )
+        // Machine casing imitation so the large electrolyzer can use the nonconducting casing texture
+        MachineCasings.createBlockImitation(
+            SMFCore.id("nonconducting_casing"),
+            SMFBlocks.NONCONDUCTING_CASING::get
+        )
+
         val machineId = id(ElectricFrittingFurnaceBlockEntity.ID)
-        ReiMachineRecipes.registerMultiblockShape(machineId, ElectricFrittingFurnaceBlockEntity.SHAPE)
+        // One structure entry per coil tier, like MI's EBF: each entry then lists only its own coil
+        // (a tag member would lump all three together) and the structure tab can page through them.
+        for ((tierIndex, tier) in ElectricFrittingFurnaceBlockEntity.CoilTier.entries.withIndex()) {
+            ReiMachineRecipes.registerMultiblockShape(
+                machineId,
+                ElectricFrittingFurnaceBlockEntity.SHAPE_VARIANTS[tierIndex],
+                tier.categorySuffix
+            )
+        }
 
-        val categoryParams = MachineCategoryParams(
-            "Electric Fritting Furnace",
-            machineId,
-            SlotPositions.Builder().addSlots(36, 35, 2, 2).build(),
-            SlotPositions.Builder().addSlots(102, 35, 1, 2).build(),
-            SlotPositions.empty(),
-            SlotPositions.empty(),
-            ProgressBar.Params(77, 42, "arrow"),
-            ELECTRIC_FRITTING_FURNACE_RECIPE_TYPE,
-            Predicate { true },
-            true,
-            SteamMode.ELECTRIC_ONLY
-        )
+        // One REI category per heating coil tier, EU-filtered exactly like MI's
+        // "electric_blast_furnace_<coil>" categories: each page lists only the recipes that tier can
+        // actually run (the same ranges the machine itself enforces through banRecipe). Every
+        // category is registered for the same controller block, so clicking the machine shows all
+        // of them (see MachineUIs#openMachineRecipes).
+        val coilTiers = ElectricFrittingFurnaceBlockEntity.CoilTier.entries
+        for ((tierIndex, tier) in coilTiers.withIndex()) {
+            val categoryId = id("${ElectricFrittingFurnaceBlockEntity.ID}_${tier.categorySuffix}")
+            val previousMaxEu = if (tierIndex == 0) 4L else coilTiers[tierIndex - 1].maxEu
+            val categoryParams = MachineCategoryParams(
+                "Electric Fritting Furnace (${tier.englishName} Tier)",
+                categoryId,
+                SlotPositions.Builder().addSlots(36, 35, 2, 2).build(),
+                SlotPositions.Builder().addSlots(102, 35, 1, 2).build(),
+                SlotPositions.empty(),
+                SlotPositions.empty(),
+                ProgressBar.Params(77, 42, "arrow"),
+                ELECTRIC_FRITTING_FURNACE_RECIPE_TYPE,
+                Predicate { recipe -> recipe.eu > previousMaxEu && recipe.eu <= tier.maxEu },
+                true,
+                SteamMode.ELECTRIC_ONLY
+            )
 
-        ReiMachineRecipes.registerCategory(machineId, categoryParams)
-        ReiMachineRecipes.registerWorkstation(machineId, machineId)
-        ReiMachineRecipes.registerRecipeCategoryForMachine(
-            machineId,
-            machineId,
-            ReiMachineRecipes.MachineScreenPredicate.MULTIBLOCK
-        )
+            ReiMachineRecipes.registerCategory(categoryId, categoryParams)
+            ReiMachineRecipes.registerWorkstation(categoryId, machineId)
+            // Like MI's EBF categories, the coils of this tier and above are workstations of the
+            // page, so REI links a coil to the pages it can power.
+            for (coilId in coilTiers.drop(tierIndex).map { it.coilId }) {
+                ReiMachineRecipes.registerWorkstation(categoryId, coilId)
+            }
+            ReiMachineRecipes.registerRecipeCategoryForMachine(
+                machineId,
+                categoryId,
+                ReiMachineRecipes.MachineScreenPredicate.MULTIBLOCK
+            )
+        }
         ReiMachineRecipes.registerMachineClickArea(machineId, craftingGuiArea)
 
         val reactorId = id(HyperPressureReactorBlockEntity.ID)
@@ -238,12 +276,6 @@ object SMFMachines {
             ReiMachineRecipes.MachineScreenPredicate.MULTIBLOCK
         )
         ReiMachineRecipes.registerMachineClickArea(reactorId, craftingGuiArea)
-
-        // Machine casing imitation so the large electrolyzer can use the nonconducting casing texture
-        MachineCasings.createBlockImitation(
-            SMFCore.id("nonconducting_casing"),
-            SMFBlocks.NONCONDUCTING_CASING::get
-        )
 
         val leId = id(LargeElectrolyzerBlockEntity.ID)
         ReiMachineRecipes.registerMultiblockShape(leId, LargeElectrolyzerBlockEntity.SHAPE)

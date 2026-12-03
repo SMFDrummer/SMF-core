@@ -38,6 +38,12 @@ object SMFItems {
         Item.Properties()
     )
 
+    val HEAT_VENT: DeferredItem<BlockItem> = REGISTRY.registerSimpleBlockItem(
+        "heat_vent",
+        SMFBlocks.HEAT_VENT,
+        Item.Properties()
+    )
+
     val STAINLESS_STEEL_MACHINE_PIPE_CASING: DeferredItem<BlockItem> = REGISTRY.registerSimpleBlockItem(
         "stainless_steel_machine_pipe_casing",
         SMFBlocks.STAINLESS_STEEL_MACHINE_PIPE_CASING,
@@ -71,6 +77,12 @@ object SMFItems {
     val ELECTROLYTIC_CELL: DeferredItem<BlockItem> = REGISTRY.registerSimpleBlockItem(
         "electrolytic_cell",
         SMFBlocks.ELECTROLYTIC_CELL,
+        Item.Properties()
+    )
+
+    val FUSION_CASING: DeferredItem<BlockItem> = REGISTRY.registerSimpleBlockItem(
+        "fusion_casing",
+        SMFBlocks.FUSION_CASING,
         Item.Properties()
     )
 
@@ -197,6 +209,10 @@ object SMFItems {
         Item.Properties()
     )
 
+    val SILICON_CARBIDE_DUST: DeferredItem<Item> = REGISTRY.registerSimpleItem("silicon_carbide_dust", Item.Properties())
+    val SILICON_CARBIDE_SLAB: DeferredItem<Item> = REGISTRY.registerSimpleItem("silicon_carbide_slab", Item.Properties())
+    val SILICON_CARBIDE_PLATE: DeferredItem<Item> = REGISTRY.registerSimpleItem("silicon_carbide_plate", Item.Properties())
+
     val RAW_COBALT: DeferredItem<Item> = REGISTRY.registerSimpleItem("raw_cobalt", Item.Properties())
     val COBALT_DUST: DeferredItem<Item> = REGISTRY.registerSimpleItem("cobalt_dust", Item.Properties())
     val COBALT_TINY_DUST: DeferredItem<Item> = REGISTRY.registerSimpleItem("cobalt_tiny_dust", Item.Properties())
@@ -209,6 +225,16 @@ object SMFItems {
     val COBALT_NUGGET: DeferredItem<Item> = REGISTRY.registerSimpleItem("cobalt_nugget", Item.Properties())
     val COBALT_PLATE: DeferredItem<Item> = REGISTRY.registerSimpleItem("cobalt_plate", Item.Properties())
     val COBALT_LARGE_PLATE: DeferredItem<Item> = REGISTRY.registerSimpleItem("cobalt_large_plate", Item.Properties())
+
+    val ANNEALED_COPPER_ROD: DeferredItem<Item> = REGISTRY.registerSimpleItem("annealed_copper_rod", Item.Properties())
+    val ANNEALED_COPPER_LARGE_PLATE: DeferredItem<Item> =
+        REGISTRY.registerSimpleItem("annealed_copper_large_plate", Item.Properties())
+
+    val HIGH_TEMPERATURE_SMELTING_MACHINE_CASING: DeferredItem<BlockItem> = REGISTRY.registerSimpleBlockItem(
+        "high_temperature_smelting_machine_casing",
+        SMFBlocks.HIGH_TEMPERATURE_SMELTING_MACHINE_CASING,
+        Item.Properties()
+    )
 
     val ELECTRIC_FRITTING_FURNACE: DeferredItem<BlockItem> = REGISTRY.registerSimpleBlockItem(
         "electric_fritting_furnace",
@@ -274,6 +300,7 @@ object SMFItems {
                 output.accept(STEEL_SCAFFOLDING.get())
                 output.accept(STAINLESS_STEEL_SCAFFOLDING.get())
                 output.accept(TITANIUM_SCAFFOLDING.get())
+                output.accept(HEAT_VENT.get())
                 output.accept(STAINLESS_STEEL_MACHINE_PIPE_CASING.get())
                 output.accept(STEEL_MACHINE_PIPE_CASING.get())
                 output.accept(TITANIUM_MACHINE_PIPE_CASING.get())
@@ -304,7 +331,13 @@ object SMFItems {
                 output.accept(COBALT_NUGGET.get())
                 output.accept(COBALT_PLATE.get())
                 output.accept(COBALT_LARGE_PLATE.get())
+                output.accept(ANNEALED_COPPER_ROD.get())
+                output.accept(ANNEALED_COPPER_LARGE_PLATE.get())
                 output.accept(TUNGSTEN_CARBIDE_DUST.get())
+                output.accept(SILICON_CARBIDE_DUST.get())
+                output.accept(SILICON_CARBIDE_SLAB.get())
+                output.accept(SILICON_CARBIDE_PLATE.get())
+                output.accept(HIGH_TEMPERATURE_SMELTING_MACHINE_CASING.get())
                 output.accept(TALONITE_DUST.get())
                 output.accept(TALONITE_PLATE.get())
                 output.accept(TALONITE_DRILL_HEAD.get())

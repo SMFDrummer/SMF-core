@@ -1,0 +1,8 @@
+{
+  "casing": "lv",
+  "default_overlays": {
+    "side": "modern_industrialization:block/hatch_io/energy_out_core_lv",
+    "output": "modern_industrialization:block/hatch_io/energy_out_face_lv"
+  },
+  "loader": "modern_industrialization:machine"
+}

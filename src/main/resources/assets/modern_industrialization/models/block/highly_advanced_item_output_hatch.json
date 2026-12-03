@@ -1,0 +1,9 @@
+{
+  "casing": "ev",
+  "default_overlays": {
+    "side": "modern_industrialization:block/hatch_io/item_side",
+    "item_auto": "modern_industrialization:block/hatch_io/item_auto_output",
+    "output": "modern_industrialization:block/hatch_io/item_face_output"
+  },
+  "loader": "modern_industrialization:machine"
+}

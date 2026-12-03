@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ABA",
+    "BCB",
+    "ABA"
+  ],
+  "key": {
+    "A": {
+      "item": "modern_industrialization:aluminum_plate"
+    },
+    "B": {
+      "item": "smfcore:annealed_copper_large_plate"
+    },
+    "C": {
+      "item": "smfcore:annealed_copper_rod"
+    }
+  },
+  "result": {
+    "id": "smfcore:heat_vent",
+    "count": 2
+  }
+}

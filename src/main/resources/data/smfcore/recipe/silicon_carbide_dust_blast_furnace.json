@@ -1,0 +1,19 @@
+{
+  "type": "modern_industrialization:blast_furnace",
+  "eu": 64,
+  "duration": 400,
+  "item_inputs": [
+    {
+      "item": "modern_industrialization:carbon_dust",
+      "amount": 1
+    },
+    {
+      "item": "modern_industrialization:silicon_dust",
+      "amount": 1
+    }
+  ],
+  "item_outputs": {
+    "item": "smfcore:silicon_carbide_dust",
+    "amount": 1
+  }
+}

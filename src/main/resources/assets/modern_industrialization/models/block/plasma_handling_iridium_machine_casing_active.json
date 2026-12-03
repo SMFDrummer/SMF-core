@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "smfcore:gt_ctm",
+  "textures": {
+    "all": "modern_industrialization:block/plasma_handling_iridium_machine_casing_active",
+    "particle": "modern_industrialization:block/plasma_handling_iridium_machine_casing_active",
+    "ctm": "modern_industrialization:block/plasma_handling_iridium_machine_casing_active_ctm"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "active=false": { "model": "modern_industrialization:block/plasma_handling_iridium_machine_casing" },
+    "active=true":  { "model": "modern_industrialization:block/plasma_handling_iridium_machine_casing_active" }
+  }
+}

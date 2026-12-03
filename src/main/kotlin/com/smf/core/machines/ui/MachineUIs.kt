@@ -30,6 +30,7 @@ import com.lowdragmc.lowdraglib2.gui.ui.elements.Tab
 import com.lowdragmc.lowdraglib2.gui.ui.elements.TabView
 import com.lowdragmc.lowdraglib2.gui.ui.elements.TextElement
 import com.lowdragmc.lowdraglib2.gui.ui.elements.UITemplateElement
+import com.lowdragmc.lowdraglib2.gui.ui.event.UIEvent
 import com.lowdragmc.lowdraglib2.gui.ui.event.UIEvents
 import com.lowdragmc.lowdraglib2.integration.xei.IngredientIO
 import com.lowdragmc.lowdraglib2.integration.xei.jei.LDLibJEIPlugin
@@ -353,7 +354,10 @@ object MachineUIs {
                 RecipeType.create("modern_industrialization", "fluid_fuels", Fluid::class.java)
             else -> RecipeType.create(blockId.namespace, blockId.path, RecipeHolder::class.java)
         }
-        jeiRuntime.recipesGui.showTypes(listOf(fuelPage))
+        // Multiblocks that are not recipe machines at all (the large tank, for instance) never registered
+        // their recipe type as a JEI category, and asking JEI for the categories of an unregistered type
+        // throws IllegalStateException. Nothing to show in that case, so swallow it.
+        runCatching { jeiRuntime.recipesGui.showTypes(listOf(fuelPage)) }
     }
 
     private fun bindInventory(root: UITemplateElement, ctx: MultiblockUIContext) {
@@ -507,14 +511,30 @@ object MachineUIs {
             }
         }
 
-        previous?.setOnServerClick { _ -> ctx.incrementShape(-1) }
-        next?.setOnServerClick { _ -> ctx.incrementShape(1) }
+        previous?.setOnServerClick { event -> ctx.incrementShape(shapeLineFor(event), -1) }
+        next?.setOnServerClick { event -> ctx.incrementShape(shapeLineFor(event), 1) }
         updatePreview(observedShape)
 
         root.addEventListener(UIEvents.TICK) {
             val current = ctx.shapeIndex()
             if (current != observedShape) updatePreview(current)
         }
+    }
+
+    /**
+     * The size line the arrow buttons step, chosen by the mouse button.
+     *
+     * The large tank registers three independent size lines (width, height and depth) but the GUI template
+     * only contains a single pair of arrows, and LDlib2 would need a new template to place more. The click
+     * modifiers cannot help here: LDlib2 only fills [UIEvent.modifiers] for keyboard events, so a mouse-down
+     * always carries zero. The mouse button itself is transmitted with the server event, so the lines are
+     * mapped onto it: left-click steps the width, right-click the height and middle-click the depth.
+     * Machines that register a single size line simply always get line 0.
+     */
+    private fun shapeLineFor(event: UIEvent): Int = when (event.button) {
+        1 -> 1
+        2 -> 2
+        else -> 0
     }
 
     private fun bindOverclockPage(root: UITemplateElement, ctx: MultiblockUIContext, state: RuntimeState) {

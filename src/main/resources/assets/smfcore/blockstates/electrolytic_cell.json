@@ -1,7 +1,6 @@
 {
   "variants": {
-    "": {
-      "model": "smfcore:block/electrolytic_cell"
-    }
+    "active=false": { "model": "smfcore:block/electrolytic_cell" },
+    "active=true": { "model": "smfcore:block/electrolytic_cell_active" }
   }
 }

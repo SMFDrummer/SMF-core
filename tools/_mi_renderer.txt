@@ -1,0 +1,462 @@
+﻿Compiled from "ShapeSelectionClient.java"
+class aztech.modern_industrialization.client.machines.guicomponents.ShapeSelectionClient$Renderer implements aztech.modern_industrialization.client.machines.gui.ClientComponentRenderer {
+  boolean isPanelOpen;
+
+  private final int btnSize;
+
+  private final int borderSize;
+
+  private final int outerPadding;
+
+  private final int innerPadding;
+
+  private final int textMaxWidth;
+
+  private final int panelWidth;
+
+  final aztech.modern_industrialization.client.machines.guicomponents.ShapeSelectionClient this$0;
+
+  private aztech.modern_industrialization.client.machines.guicomponents.ShapeSelectionClient$Renderer(aztech.modern_industrialization.client.machines.guicomponents.ShapeSelectionClient, int);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: putfield      #1                  // Field this$0:Laztech/modern_industrialization/client/machines/guicomponents/ShapeSelectionClient;
+         5: aload_0
+         6: invokespecial #7                  // Method java/lang/Object."<init>":()V
+         9: aload_0
+        10: iconst_0
+        11: putfield      #13                 // Field isPanelOpen:Z
+        14: aload_0
+        15: bipush        12
+        17: putfield      #17                 // Field btnSize:I
+        20: aload_0
+        21: iconst_3
+        22: putfield      #21                 // Field borderSize:I
+        25: aload_0
+        26: iconst_5
+        27: putfield      #24                 // Field outerPadding:I
+        30: aload_0
+        31: iconst_5
+        32: putfield      #27                 // Field innerPadding:I
+        35: aload_0
+        36: iload_2
+        37: putfield      #30                 // Field textMaxWidth:I
+        40: aload_0
+        41: bipush        25
+        43: iload_2
+        44: iadd
+        45: iconst_5
+        46: iadd
+        47: bipush        12
+        49: iadd
+        50: iconst_5
+        51: iadd
+        52: putfield      #33                 // Field panelWidth:I
+        55: return
+
+  private static int getVerticalPos(int);
+    Code:
+         0: bipush        46
+         2: bipush        16
+         4: iload_0
+         5: imul
+         6: iadd
+         7: ireturn
+
+  public void addButtons(aztech.modern_industrialization.client.machines.gui.ClientComponentRenderer$ButtonContainer);
+    Code:
+         0: iconst_0
+         1: istore_2
+         2: iload_2
+         3: aload_0
+         4: getfield      #1                  // Field this$0:Laztech/modern_industrialization/client/machines/guicomponents/ShapeSelectionClient;
+         7: invokestatic  #36                 // Method aztech/modern_industrialization/client/machines/guicomponents/ShapeSelectionClient.access$000:(Laztech/modern_industrialization/client/machines/guicomponents/ShapeSelectionClient;)Ljava/lang/Object;
+        10: checkcast     #42                 // class java/util/List
+        13: invokeinterface #44,  1           // InterfaceMethod java/util/List.size:()I
+        18: if_icmpge     172
+        21: iload_2
+        22: istore_3
+        23: aload_0
+        24: getfield      #1                  // Field this$0:Laztech/modern_industrialization/client/machines/guicomponents/ShapeSelectionClient;
+        27: invokestatic  #48                 // Method aztech/modern_industrialization/client/machines/guicomponents/ShapeSelectionClient.access$100:(Laztech/modern_industrialization/client/machines/guicomponents/ShapeSelectionClient;)Ljava/lang/Object;
+        30: checkcast     #42                 // class java/util/List
+        33: iload_2
+        34: invokeinterface #51,  2           // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+        39: checkcast     #55                 // class aztech/modern_industrialization/machines/guicomponents/ShapeSelection$LineInfo
+        42: astore        4
+        44: aload         4
+        46: invokevirtual #57                 // Method aztech/modern_industrialization/machines/guicomponents/ShapeSelection$LineInfo.useArrows:()Z
+        49: ifeq          58
+        52: sipush        174
+        55: goto          61
+        58: sipush        150
+        61: istore        5
+        63: bipush        58
+        65: istore        6
+        67: aload_1
+        68: aload_0
+        69: getfield      #33                 // Field panelWidth:I
+        72: ineg
+        73: iconst_3
+        74: iadd
+        75: iconst_5
+        76: iadd
+        77: iload_2
+        78: invokestatic  #61                 // Method getVerticalPos:(I)I
+        81: bipush        12
+        83: bipush        12
+        85: iload_3
+        86: invokedynamic #65,  0             // InvokeDynamic #0:accept:(I)Ljava/util/function/Consumer;
+        91: invokedynamic #69,  0             // InvokeDynamic #1:get:()Ljava/util/function/Supplier;
+        96: aload_0
+        97: iload_3
+        98: iload         5
+       100: iload         6
+       102: invokedynamic #72,  0             // InvokeDynamic #2:renderButton:(Laztech/modern_industrialization/client/machines/guicomponents/ShapeSelectionClient$Renderer;III)Laztech/modern_industrialization/client/machines/gui/ClientComponentRenderer$CustomButtonRenderer;
+       107: aload_0
+       108: invokedynamic #76,  0             // InvokeDynamic #3:get:(Laztech/modern_industrialization/client/machines/guicomponents/ShapeSelectionClient$Renderer;)Ljava/util/function/Supplier;
+       113: invokeinterface #79,  9           // InterfaceMethod aztech/modern_industrialization/client/machines/gui/ClientComponentRenderer$ButtonContainer.addButton:(IIIILjava/util/function/Consumer;Ljava/util/function/Supplier;Laztech/modern_industrialization/client/machines/gui/ClientComponentRenderer$CustomButtonRenderer;Ljava/util/function/Supplier;)Laztech/modern_industrialization/client/machines/gui/MachineScreen$MachineButton;
+       118: pop
+       119: aload_1
+       120: bipush        -17
+       122: iload_2
+       123: invokestatic  #61                 // Method getVerticalPos:(I)I
+       126: bipush        12
+       128: bipush        12
+       130: iload_3
+       131: invokedynamic #85,  0             // InvokeDynamic #4:accept:(I)Ljava/util/function/Consumer;
+       136: invokedynamic #69,  0             // InvokeDynamic #1:get:()Ljava/util/function/Supplier;
+       141: aload_0
+       142: iload_3
+       143: aload         4
+       145: iload         5
+       147: iload         6
+       149: invokedynamic #86,  0             // InvokeDynamic #5:renderButton:(Laztech/modern_industrialization/client/machines/guicomponents/ShapeSelectionClient$Renderer;ILaztech/modern_industrialization/machines/guicomponents/ShapeSelection$LineInfo;II)Laztech/modern_industrialization/client/machines/gui/ClientComponentRenderer$CustomButtonRenderer;
+       154: aload_0
+       155: invokedynamic #89,  0             // InvokeDynamic #6:get:(Laztech/modern_industrialization/client/machines/guicomponents/ShapeSelectionClient$Renderer;)Ljava/util/function/Supplier;
+       160: invokeinterface #79,  9           // InterfaceMethod aztech/modern_industrialization/client/machines/gui/ClientComponentRenderer$ButtonContainer.addButton:(IIIILjava/util/function/Consumer;Ljava/util/function/Supplier;Laztech/modern_industrialization/client/machines/gui/ClientComponentRenderer$CustomButtonRenderer;Ljava/util/function/Supplier;)Laztech/modern_industrialization/client/machines/gui/MachineScreen$MachineButton;
+       165: pop
+       166: iinc          2, 1
+       169: goto          2
+       172: aload_1
+       173: bipush        -24
+       175: bipush        17
+       177: bipush        20
+       179: bipush        20
+       181: aload_0
+       182: invokedynamic #90,  0             // InvokeDynamic #7:accept:(Laztech/modern_industrialization/client/machines/guicomponents/ShapeSelectionClient$Renderer;)Ljava/util/function/Consumer;
+       187: invokedynamic #93,  0             // InvokeDynamic #8:get:()Ljava/util/function/Supplier;
+       192: invokedynamic #94,  0             // InvokeDynamic #9:renderButton:()Laztech/modern_industrialization/client/machines/gui/ClientComponentRenderer$CustomButtonRenderer;
+       197: invokeinterface #97,  8           // InterfaceMethod aztech/modern_industrialization/client/machines/gui/ClientComponentRenderer$ButtonContainer.addButton:(IIIILjava/util/function/Consumer;Ljava/util/function/Supplier;Laztech/modern_industrialization/client/machines/gui/ClientComponentRenderer$CustomButtonRenderer;)Laztech/modern_industrialization/client/machines/gui/MachineScreen$MachineButton;
+       202: pop
+       203: return
+
+  public void renderBackground(net.minecraft.client.gui.GuiGraphics, int, int);
+    Code:
+         0: aload_0
+         1: iload_2
+         2: iload_3
+         3: invokevirtual #100                // Method getBox:(II)Laztech/modern_industrialization/util/Rectangle;
+         6: astore        4
+         8: aload_1
+         9: getstatic     #104                // Field aztech/modern_industrialization/client/machines/gui/MachineScreen.BACKGROUND:Lnet/minecraft/resources/ResourceLocation;
+        12: aload         4
+        14: invokevirtual #110                // Method aztech/modern_industrialization/util/Rectangle.x:()I
+        17: aload         4
+        19: invokevirtual #115                // Method aztech/modern_industrialization/util/Rectangle.y:()I
+        22: iconst_0
+        23: iconst_0
+        24: aload         4
+        26: invokevirtual #118                // Method aztech/modern_industrialization/util/Rectangle.w:()I
+        29: aload         4
+        31: invokevirtual #121                // Method aztech/modern_industrialization/util/Rectangle.h:()I
+        34: iconst_4
+        35: isub
+        36: invokevirtual #124                // Method net/minecraft/client/gui/GuiGraphics.blit:(Lnet/minecraft/resources/ResourceLocation;IIIIII)V
+        39: aload_1
+        40: getstatic     #104                // Field aztech/modern_industrialization/client/machines/gui/MachineScreen.BACKGROUND:Lnet/minecraft/resources/ResourceLocation;
+        43: aload         4
+        45: invokevirtual #110                // Method aztech/modern_industrialization/util/Rectangle.x:()I
+        48: aload         4
+        50: invokevirtual #115                // Method aztech/modern_industrialization/util/Rectangle.y:()I
+        53: aload         4
+        55: invokevirtual #121                // Method aztech/modern_industrialization/util/Rectangle.h:()I
+        58: iadd
+        59: iconst_4
+        60: isub
+        61: iconst_0
+        62: sipush        252
+        65: aload         4
+        67: invokevirtual #118                // Method aztech/modern_industrialization/util/Rectangle.w:()I
+        70: iconst_4
+        71: invokevirtual #124                // Method net/minecraft/client/gui/GuiGraphics.blit:(Lnet/minecraft/resources/ResourceLocation;IIIIII)V
+        74: aload_0
+        75: getfield      #13                 // Field isPanelOpen:Z
+        78: ifeq          238
+        81: invokestatic  #130                // Method com/mojang/blaze3d/systems/RenderSystem.disableDepthTest:()V
+        84: iconst_0
+        85: istore        5
+        87: iload         5
+        89: aload_0
+        90: getfield      #1                  // Field this$0:Laztech/modern_industrialization/client/machines/guicomponents/ShapeSelectionClient;
+        93: invokestatic  #135                // Method aztech/modern_industrialization/client/machines/guicomponents/ShapeSelectionClient.access$200:(Laztech/modern_industrialization/client/machines/guicomponents/ShapeSelectionClient;)Ljava/lang/Object;
+        96: checkcast     #42                 // class java/util/List
+        99: invokeinterface #44,  1           // InterfaceMethod java/util/List.size:()I
+       104: if_icmpge     235
+       107: aload_0
+       108: getfield      #1                  // Field this$0:Laztech/modern_industrialization/client/machines/guicomponents/ShapeSelectionClient;
+       111: invokestatic  #138                // Method aztech/modern_industrialization/client/machines/guicomponents/ShapeSelectionClient.access$300:(Laztech/modern_industrialization/client/machines/guicomponents/ShapeSelectionClient;)Ljava/lang/Object;
+       114: checkcast     #42                 // class java/util/List
+       117: iload         5
+       119: invokeinterface #51,  2           // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+       124: checkcast     #55                 // class aztech/modern_industrialization/machines/guicomponents/ShapeSelection$LineInfo
+       127: astore        6
+       129: aload         6
+       131: invokevirtual #141                // Method aztech/modern_industrialization/machines/guicomponents/ShapeSelection$LineInfo.translations:()Ljava/util/List;
+       134: aload_0
+       135: getfield      #1                  // Field this$0:Laztech/modern_industrialization/client/machines/guicomponents/ShapeSelectionClient;
+       138: invokestatic  #145                // Method aztech/modern_industrialization/client/machines/guicomponents/ShapeSelectionClient.access$400:(Laztech/modern_industrialization/client/machines/guicomponents/ShapeSelectionClient;)Ljava/lang/Object;
+       141: checkcast     #42                 // class java/util/List
+       144: iload         5
+       146: invokeinterface #51,  2           // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+       151: checkcast     #148                // class java/lang/Integer
+       154: invokevirtual #150                // Method java/lang/Integer.intValue:()I
+       157: invokeinterface #51,  2           // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+       162: checkcast     #153                // class net/minecraft/network/chat/Component
+       165: astore        7
+       167: invokestatic  #155                // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+       170: getfield      #161                // Field net/minecraft/client/Minecraft.font:Lnet/minecraft/client/gui/Font;
+       173: aload         7
+       175: invokevirtual #165                // Method net/minecraft/client/gui/Font.width:(Lnet/minecraft/network/chat/FormattedText;)I
+       178: istore        8
+       180: aload_1
+       181: invokestatic  #155                // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+       184: getfield      #161                // Field net/minecraft/client/Minecraft.font:Lnet/minecraft/client/gui/Font;
+       187: aload         7
+       189: aload         4
+       191: invokevirtual #110                // Method aztech/modern_industrialization/util/Rectangle.x:()I
+       194: iconst_3
+       195: iadd
+       196: iconst_5
+       197: iadd
+       198: bipush        12
+       200: iadd
+       201: iconst_5
+       202: iadd
+       203: aload_0
+       204: getfield      #30                 // Field textMaxWidth:I
+       207: iload         8
+       209: isub
+       210: iconst_2
+       211: idiv
+       212: iadd
+       213: iload_3
+       214: iload         5
+       216: invokestatic  #61                 // Method getVerticalPos:(I)I
+       219: iadd
+       220: iconst_2
+       221: iadd
+       222: ldc           #171                // int 4210752
+       224: iconst_0
+       225: invokevirtual #172                // Method net/minecraft/client/gui/GuiGraphics.drawString:(Lnet/minecraft/client/gui/Font;Lnet/minecraft/network/chat/Component;IIIZ)I
+       228: pop
+       229: iinc          5, 1
+       232: goto          87
+       235: invokestatic  #176                // Method com/mojang/blaze3d/systems/RenderSystem.enableDepthTest:()V
+       238: return
+
+  public aztech.modern_industrialization.util.Rectangle getBox(int, int);
+    Code:
+         0: aload_0
+         1: getfield      #13                 // Field isPanelOpen:Z
+         4: ifeq          60
+         7: bipush        10
+         9: istore_3
+        10: new           #111                // class aztech/modern_industrialization/util/Rectangle
+        13: dup
+        14: iload_1
+        15: aload_0
+        16: getfield      #33                 // Field panelWidth:I
+        19: isub
+        20: iload_2
+        21: iload_3
+        22: iadd
+        23: aload_0
+        24: getfield      #33                 // Field panelWidth:I
+        27: aload_0
+        28: getfield      #1                  // Field this$0:Laztech/modern_industrialization/client/machines/guicomponents/ShapeSelectionClient;
+        31: invokestatic  #179                // Method aztech/modern_industrialization/client/machines/guicomponents/ShapeSelectionClient.access$500:(Laztech/modern_industrialization/client/machines/guicomponents/ShapeSelectionClient;)Ljava/lang/Object;
+        34: checkcast     #42                 // class java/util/List
+        37: invokeinterface #44,  1           // InterfaceMethod java/util/List.size:()I
+        42: iconst_1
+        43: isub
+        44: invokestatic  #61                 // Method getVerticalPos:(I)I
+        47: iload_3
+        48: isub
+        49: bipush        12
+        51: iadd
+        52: iconst_5
+        53: iadd
+        54: iconst_3
+        55: iadd
+        56: invokespecial #182                // Method aztech/modern_industrialization/util/Rectangle."<init>":(IIII)V
+        59: areturn
+        60: new           #111                // class aztech/modern_industrialization/util/Rectangle
+        63: dup
+        64: iload_1
+        65: bipush        31
+        67: isub
+        68: iload_2
+        69: bipush        10
+        71: iadd
+        72: bipush        31
+        74: bipush        34
+        76: invokespecial #182                // Method aztech/modern_industrialization/util/Rectangle."<init>":(IIII)V
+        79: areturn
+
+  public void addExtraBoxes(java.util.List<aztech.modern_industrialization.util.Rectangle>, int, int);
+    Code:
+         0: aload_1
+         1: aload_0
+         2: iload_2
+         3: iload_3
+         4: invokevirtual #100                // Method getBox:(II)Laztech/modern_industrialization/util/Rectangle;
+         7: invokeinterface #185,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        12: pop
+        13: return
+
+  private static void lambda$addButtons$8(aztech.modern_industrialization.client.machines.gui.MachineScreen, aztech.modern_industrialization.client.machines.gui.MachineScreen$MachineButton, net.minecraft.client.gui.GuiGraphics, int, int, float);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: sipush        138
+         6: bipush        38
+         8: invokevirtual #189                // Method aztech/modern_industrialization/client/machines/gui/MachineScreen.blitButton:(Lnet/minecraft/client/gui/components/Button;Lnet/minecraft/client/gui/GuiGraphics;II)V
+        11: return
+
+  private static java.util.List lambda$addButtons$7();
+    Code:
+         0: getstatic     #193                // Field aztech/modern_industrialization/MIText.ShapeSelectionTitle:Laztech/modern_industrialization/MIText;
+         3: invokevirtual #199                // Method aztech/modern_industrialization/MIText.text:()Lnet/minecraft/network/chat/MutableComponent;
+         6: getstatic     #203                // Field aztech/modern_industrialization/MIText.ShapeSelectionDescription:Laztech/modern_industrialization/MIText;
+         9: invokevirtual #199                // Method aztech/modern_industrialization/MIText.text:()Lnet/minecraft/network/chat/MutableComponent;
+        12: getstatic     #206                // Field aztech/modern_industrialization/util/TextHelper.GRAY_TEXT:Lnet/minecraft/network/chat/Style;
+        15: invokevirtual #212                // Method net/minecraft/network/chat/MutableComponent.setStyle:(Lnet/minecraft/network/chat/Style;)Lnet/minecraft/network/chat/MutableComponent;
+        18: invokestatic  #218                // InterfaceMethod java/util/List.of:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/List;
+        21: areturn
+
+  private void lambda$addButtons$6(java.lang.Integer);
+    Code:
+         0: aload_0
+         1: aload_0
+         2: getfield      #13                 // Field isPanelOpen:Z
+         5: ifne          12
+         8: iconst_1
+         9: goto          13
+        12: iconst_0
+        13: putfield      #13                 // Field isPanelOpen:Z
+        16: return
+
+  private java.lang.Boolean lambda$addButtons$5();
+    Code:
+         0: aload_0
+         1: getfield      #13                 // Field isPanelOpen:Z
+         4: invokestatic  #222                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+         7: areturn
+
+  private void lambda$addButtons$4(int, aztech.modern_industrialization.machines.guicomponents.ShapeSelection$LineInfo, int, int, aztech.modern_industrialization.client.machines.gui.MachineScreen, aztech.modern_industrialization.client.machines.gui.MachineScreen$MachineButton, net.minecraft.client.gui.GuiGraphics, int, int, float);
+    Code:
+         0: aload_0
+         1: getfield      #1                  // Field this$0:Laztech/modern_industrialization/client/machines/guicomponents/ShapeSelectionClient;
+         4: invokestatic  #228                // Method aztech/modern_industrialization/client/machines/guicomponents/ShapeSelectionClient.access$600:(Laztech/modern_industrialization/client/machines/guicomponents/ShapeSelectionClient;)Ljava/lang/Object;
+         7: checkcast     #42                 // class java/util/List
+        10: iload_1
+        11: invokeinterface #51,  2           // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+        16: checkcast     #148                // class java/lang/Integer
+        19: invokevirtual #150                // Method java/lang/Integer.intValue:()I
+        22: aload_2
+        23: invokevirtual #231                // Method aztech/modern_industrialization/machines/guicomponents/ShapeSelection$LineInfo.numValues:()I
+        26: iconst_1
+        27: isub
+        28: if_icmpne     52
+        31: aload         5
+        33: aload         6
+        35: aload         7
+        37: iload_3
+        38: bipush        12
+        40: iadd
+        41: iload         4
+        43: bipush        12
+        45: iadd
+        46: invokevirtual #234                // Method aztech/modern_industrialization/client/machines/gui/MachineScreen.blitButtonNoHighlight:(Lnet/minecraft/client/gui/components/Button;Lnet/minecraft/client/gui/GuiGraphics;II)V
+        49: goto          67
+        52: aload         5
+        54: aload         6
+        56: aload         7
+        58: iload_3
+        59: bipush        12
+        61: iadd
+        62: iload         4
+        64: invokevirtual #237                // Method aztech/modern_industrialization/client/machines/gui/MachineScreen.blitButtonSmall:(Lnet/minecraft/client/gui/components/Button;Lnet/minecraft/client/gui/GuiGraphics;II)V
+        67: return
+
+  private static void lambda$addButtons$3(int, java.lang.Integer);
+    Code:
+         0: new           #240                // class aztech/modern_industrialization/network/machines/ChangeShapePacket
+         3: dup
+         4: aload_1
+         5: invokevirtual #150                // Method java/lang/Integer.intValue:()I
+         8: iload_0
+         9: iconst_0
+        10: invokespecial #242                // Method aztech/modern_industrialization/network/machines/ChangeShapePacket."<init>":(IIZ)V
+        13: invokevirtual #245                // Method aztech/modern_industrialization/network/machines/ChangeShapePacket.sendToServer:()V
+        16: return
+
+  private java.lang.Boolean lambda$addButtons$2();
+    Code:
+         0: aload_0
+         1: getfield      #13                 // Field isPanelOpen:Z
+         4: invokestatic  #222                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+         7: areturn
+
+  private void lambda$addButtons$1(int, int, int, aztech.modern_industrialization.client.machines.gui.MachineScreen, aztech.modern_industrialization.client.machines.gui.MachineScreen$MachineButton, net.minecraft.client.gui.GuiGraphics, int, int, float);
+    Code:
+         0: aload_0
+         1: getfield      #1                  // Field this$0:Laztech/modern_industrialization/client/machines/guicomponents/ShapeSelectionClient;
+         4: invokestatic  #248                // Method aztech/modern_industrialization/client/machines/guicomponents/ShapeSelectionClient.access$700:(Laztech/modern_industrialization/client/machines/guicomponents/ShapeSelectionClient;)Ljava/lang/Object;
+         7: checkcast     #42                 // class java/util/List
+        10: iload_1
+        11: invokeinterface #51,  2           // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+        16: checkcast     #148                // class java/lang/Integer
+        19: invokevirtual #150                // Method java/lang/Integer.intValue:()I
+        22: ifne          42
+        25: aload         4
+        27: aload         5
+        29: aload         6
+        31: iload_2
+        32: iload_3
+        33: bipush        12
+        35: iadd
+        36: invokevirtual #234                // Method aztech/modern_industrialization/client/machines/gui/MachineScreen.blitButtonNoHighlight:(Lnet/minecraft/client/gui/components/Button;Lnet/minecraft/client/gui/GuiGraphics;II)V
+        39: goto          53
+        42: aload         4
+        44: aload         5
+        46: aload         6
+        48: iload_2
+        49: iload_3
+        50: invokevirtual #237                // Method aztech/modern_industrialization/client/machines/gui/MachineScreen.blitButtonSmall:(Lnet/minecraft/client/gui/components/Button;Lnet/minecraft/client/gui/GuiGraphics;II)V
+        53: return
+
+  private static void lambda$addButtons$0(int, java.lang.Integer);
+    Code:
+         0: new           #240                // class aztech/modern_industrialization/network/machines/ChangeShapePacket
+         3: dup
+         4: aload_1
+         5: invokevirtual #150                // Method java/lang/Integer.intValue:()I
+         8: iload_0
+         9: iconst_1
+        10: invokespecial #242                // Method aztech/modern_industrialization/network/machines/ChangeShapePacket."<init>":(IIZ)V
+        13: invokevirtual #245                // Method aztech/modern_industrialization/network/machines/ChangeShapePacket.sendToServer:()V
+        16: return
+}
